@@ -38,8 +38,8 @@
 
     <section class="hero">
       <!-- Hero image: a landscape file for computers and a portrait file for
-           phones. It gets the colour treatment from .graded in the CSS. -->
-      <div class="slides graded">
+           phones. Shown in its own warm colour, without the site-wide wash. -->
+      <div class="slides">
         <picture class="slide is-active">
           <source media="(orientation: portrait)" srcset="images/hero-living-mobile.webp">
           <img src="images/hero-living-desktop.webp" alt="Living room with a cream sectional sofa, a round coffee table and floor-to-ceiling sheer curtains" width="3840" height="2160">
@@ -49,8 +49,12 @@
         <h1 class="hero-name">Due Belle</h1>
         <p class="hero-kind"><span>Design Studio</span></p>
         <p class="hero-place">Las Vegas &middot; Nevada</p>
-        <a class="hero-link" href="#portfolio">Portfolio</a>
+        <div class="hero-actions">
+          <a class="hero-cta" href="#contact" data-consult>Book a free consultation</a>
+          <a class="hero-link" href="#portfolio" data-gallery>View portfolio</a>
+        </div>
       </div>
+      <a class="hero-scroll" href="#services" aria-label="Scroll to our services"><span>Scroll</span></a>
     </section>
 
     <!-- Our services: the same layout as the Process section (intro on the
