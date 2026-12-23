@@ -267,6 +267,22 @@ if (consult) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !consult.hidden) closeConsult(); });
 }
 
+// ---------- Our Process: picture that follows the step being read ----------
+const processPics = [...document.querySelectorAll('.process-visual img')];
+if (processPics.length) {
+  const processSteps = [...document.querySelectorAll('#process .step')];
+  let picTick = false;
+  const showPic = () => {
+    picTick = false;
+    let cur = 0;
+    processSteps.forEach((s, i) => { if (s.getBoundingClientRect().top < window.innerHeight * 0.55) cur = i; });
+    processPics.forEach((p, i) => p.classList.toggle('is-active', i === Math.min(cur, processPics.length - 1)));
+  };
+  window.addEventListener('scroll', () => { if (!picTick) { picTick = true; requestAnimationFrame(showPic); } }, { passive: true });
+  processPics.forEach((p) => { p.loading = 'eager'; });
+  showPic();
+}
+
 // ---------- Enquiry forms (not connected to a backend yet) ----------
 // Checks the required fields and explains that nothing was sent.
 document.querySelectorAll('.enquiry').forEach((form) => {
