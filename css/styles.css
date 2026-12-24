@@ -795,10 +795,12 @@ a { color: inherit; text-decoration: none; }
   .contact { padding: 72px var(--gutter) 64px; }
   .contact-side .details { margin-top: 36px; }
 }
-}
 @media (max-width: 640px) {
   .project-row { grid-template-columns: 1fr; }
 }
+@media (orientation: portrait) and (max-width: 640px) {
+  .hero { padding-top: calc(var(--header-h) + 8px); }   /* the buttons end above her head */
+  .hero .slide img { object-position: 100% 100%; }       /* keep the woman in view on tall phones */
 }
 
 @media (prefers-reduced-motion: reduce) {
