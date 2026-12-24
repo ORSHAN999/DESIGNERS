@@ -233,6 +233,8 @@ if (consult) {
   document.querySelectorAll('[data-consult]').forEach((el) => {
     el.addEventListener('click', (e) => { e.preventDefault(); openConsult(el); });
   });
+  // A link from another page, such as privacy.html, opens the form straight away.
+  if (location.hash === '#contact') openConsult(document.querySelector('.nav-cta'));
   consult.querySelectorAll('[data-consult-close]').forEach((el) => el.addEventListener('click', closeConsult));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !consult.hidden) closeConsult(); });
 }
