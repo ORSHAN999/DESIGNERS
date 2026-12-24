@@ -16,6 +16,8 @@
   // is just about to appear at the bottom of the screen; 1 = it is pinned.
   const PINNED = 0.9;   // screen heights the finished part stays pinned
   const SKETCH = 2.4;   // then: the products fall and become the sketch
+  const LIFE = 2.6;     // then: the sketch turns into the real room
+  const HOLD = 0.35;    // and the finished room rests before the page moves on
 
   // from: side it enters from. x, y: where it floats first, as a share of the
   // screen measured from the centre. s: size there. r: rotation. at: start.
@@ -54,17 +56,18 @@
   };
 
   const sketch = window.createSketch ? window.createSketch(section, board, items) : null;
-  const extra = sketch ? SKETCH : 0;
+  const life = sketch && window.createLife ? window.createLife(section) : null;
+  const extra = (sketch ? SKETCH : 0) + (life ? LIFE + HOLD : 0);
 
   const build = () => {
     section.classList.add('is-live');
     // Pin only. The movement below starts earlier, while the section is still
     // rising into view, so there is no empty screen after the steps.
     ScrollTrigger.create({ trigger: section, start: 'top top', end: () => '+=' + window.innerHeight * (PINNED + extra), pin: true, anticipatePin: 1, invalidateOnRefresh: true });
-    const state = { p: 0 };
+    const state = { p: 0, u: 0 };
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: section, start: 'top bottom', end: () => '+=' + window.innerHeight * (1 + PINNED + extra), scrub: 0.8, invalidateOnRefresh: true, onRefresh: () => { if (sketch) { sketch.measure(); sketch.render(state.p); } } },
+      scrollTrigger: { trigger: section, start: 'top bottom', end: () => '+=' + window.innerHeight * (1 + PINNED + extra), scrub: 0.8, invalidateOnRefresh: true, onRefresh: () => { if (sketch) { sketch.measure(); sketch.render(state.p); } if (life) { life.measure(); life.render(state.u); } } },
     });
     items.forEach((el) => {
       const m = moves[el.dataset.item];
@@ -87,11 +90,17 @@
       sketch.measure();
       sketch.render(0);
     }
+    if (life) {
+      tl.to(state, { u: 1, duration: LIFE, onUpdate: () => life.render(state.u) }, 1 + PINNED + SKETCH);
+      tl.to({}, { duration: HOLD }, 1 + PINNED + SKETCH + LIFE);
+      life.measure();
+      life.render(0);
+    }
     return () => section.classList.remove('is-live');
   };
 
   const ready = Promise.all(items.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve())));
-  Promise.all([ready, sketch && sketch.ready]).then(() => {
+  Promise.all([ready, sketch && sketch.ready, life && life.ready]).then(() => {
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', build);
     ScrollTrigger.refresh();
   });
