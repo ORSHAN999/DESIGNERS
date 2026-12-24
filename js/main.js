@@ -187,39 +187,18 @@ if (build) {
   renderBuild();
 }
 
-// ---------- Full portfolio (folder view) ----------
-// Opened by anything marked data-gallery (the menu link and the More button).
-// First level: the category folders. Second level: the images of one category.
+// ---------- Full portfolio ----------
+// Opened by anything marked data-gallery (the menu link and the More button):
+// every image in one grid.
 const gallery = document.getElementById('gallery');
 if (gallery) {
-  const title = gallery.querySelector('.gallery-title');
-  const folders = gallery.querySelector('.gallery-folders');
-  const sets = [...gallery.querySelectorAll('.gallery-set')];
-  const back = gallery.querySelector('.gallery-back');
   const close = gallery.querySelector('.gallery-close');
   let opener = null;
-
-  const showFolders = () => {
-    sets.forEach((s) => { s.hidden = true; });
-    folders.hidden = false;
-    back.hidden = true;
-    title.textContent = 'Portfolio';
-    gallery.scrollTop = 0;
-  };
-  const showSet = (name) => {
-    const set = sets.find((s) => s.dataset.set === name);
-    if (!set) return;
-    folders.hidden = true;
-    sets.forEach((s) => { s.hidden = s !== set; });
-    back.hidden = false;
-    title.textContent = set.dataset.name;
-    gallery.scrollTop = 0;
-  };
   const openGallery = (from) => {
     opener = from || null;
     if (typeof setMenu === 'function') setMenu(false);
-    showFolders();
     gallery.hidden = false;
+    gallery.scrollTop = 0;
     document.body.style.overflow = 'hidden';
     close.focus();
   };
@@ -228,20 +207,11 @@ if (gallery) {
     document.body.style.overflow = '';
     if (opener) opener.focus();
   };
-
   document.querySelectorAll('[data-gallery]').forEach((el) => {
     el.addEventListener('click', (e) => { e.preventDefault(); openGallery(el); });
   });
-  folders.addEventListener('click', (e) => {
-    const folder = e.target.closest('.folder');
-    if (folder) showSet(folder.dataset.open);
-  });
-  back.addEventListener('click', showFolders);
   close.addEventListener('click', closeGallery);
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || gallery.hidden) return;
-    if (back.hidden) closeGallery(); else showFolders();
-  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gallery.hidden) closeGallery(); });
 }
 
 // ---------- Free consultation panel ----------
