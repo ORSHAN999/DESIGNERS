@@ -242,14 +242,16 @@ if (consult) {
 document.querySelectorAll('.enquiry').forEach((form) => {
   const status = form.querySelector('.enquiry-status');
   const country = form.querySelector('select');
-  const markCountry = () => { country.toggleAttribute('data-empty', !country.value); };
-  markCountry();
-  country.addEventListener('change', markCountry);
+  if (country) {
+    const markCountry = () => { country.toggleAttribute('data-empty', !country.value); };
+    markCountry();
+    country.addEventListener('change', markCountry);
+  }
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const missing = [...form.querySelectorAll('[required]')].find((field) => !field.checkValidity());
     if (missing) {
-      status.textContent = 'Please fill in your first name, last name and a valid email.';
+      status.textContent = form.dataset.missing || 'Please fill in your first name, last name and a valid email.';
       status.hidden = false;
       missing.focus();
       return;
@@ -257,6 +259,11 @@ document.querySelectorAll('.enquiry').forEach((form) => {
     status.textContent = 'This form is not connected yet, so your message was not sent. Please call us for now.';
     status.hidden = false;
   });
+});
+
+// The free-text line grows as the visitor writes.
+document.querySelectorAll('.invite-message').forEach((box) => {
+  box.addEventListener('input', () => { box.style.height = 'auto'; box.style.height = `${box.scrollHeight + 1}px`; });
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();

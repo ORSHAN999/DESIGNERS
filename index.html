@@ -138,6 +138,26 @@
       </div>
     </section>
 
+    <!-- Invitation right after the finished room: a short form. -->
+    <section class="invite" id="invite" aria-labelledby="invite-title">
+      <h2 class="section-title invite-title" id="invite-title">Ready to design your space?</h2>
+      <p class="invite-lead">Leave your details below.</p>
+      <form class="enquiry invite-form" data-missing="Please fill in your name, phone number and a valid email." action="#" method="post" novalidate>
+        <div class="invite-fields">
+          <label class="sr-only" for="invite-name">Name (required)</label>
+          <input id="invite-name" type="text" name="name" placeholder="Name*" autocomplete="name" required>
+          <label class="sr-only" for="invite-phone">Phone number (required)</label>
+          <input id="invite-phone" type="tel" name="phone" placeholder="Phone number*" autocomplete="tel" required>
+          <label class="sr-only" for="invite-email">Email (required)</label>
+          <input id="invite-email" type="email" name="email" placeholder="Email*" autocomplete="email" required>
+          <label class="sr-only" for="invite-message">What are you looking to do?</label>
+          <textarea id="invite-message" class="invite-message" name="message" rows="1" placeholder="What are you looking to do?"></textarea>
+        </div>
+        <p class="enquiry-status" role="status" hidden></p>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
     <!-- Portfolio: a plain grid of upright images, three to a row, with no
          captions. The home page shows three; the More button and the menu
          link open the full portfolio (the .gallery block near the end of
