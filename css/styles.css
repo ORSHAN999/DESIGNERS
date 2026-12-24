@@ -762,9 +762,14 @@ a { color: inherit; text-decoration: none; }
   .steps { padding-left: 0; }
   #process { display: block; }
   .process-visual { display: none; }
-  .step { position: static; grid-template-columns: 40px 1fr; margin: 0 !important; }
-  .step-title { font-size: 26px; }
-  .step-desc { padding-bottom: 48px; }
+  /* The steps stack here too, with lower rows so all six fit on a phone.
+     js/main.js adds .is-flat when the window is too short for that. */
+  #process { --row: 48px; --stack-top: calc(var(--header-h) + 4px); }
+  #process .step { grid-template-columns: 34px minmax(0, 1fr); }
+  #process .step-num { padding-top: 18px; }
+  #process .step-title { flex-wrap: nowrap; gap: 10px; padding-top: 0; font-size: clamp(19px, 5.9vw, 23px); line-height: 1.1; white-space: nowrap; }
+  #process .step-desc { padding: 4px 0 32px; line-height: 22px; }
+  #process.is-flat .step { position: static; margin: 0 !important; }
 
   .band { height: 80svh; }
   .build { height: 380vh; }

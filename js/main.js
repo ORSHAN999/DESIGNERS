@@ -6,15 +6,36 @@
 // moment. The finished stack then scrolls away as a single block.
 const stackQuery = window.matchMedia('(max-width: 991px), (max-height: 640px)');
 
+// Height of the window with a phone's address bar showing. Unlike innerHeight
+// it does not change while scrolling, so the layout never jumps mid-scroll.
+function smallViewportHeight() {
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;height:100svh;visibility:hidden';
+  document.body.append(probe);
+  const h = probe.offsetHeight;
+  probe.remove();
+  return h || window.innerHeight;
+}
+
 function layoutStacks() {
   document.querySelectorAll('.process').forEach((section) => {
     const steps = [...section.querySelectorAll('.step')];
     const intro = section.querySelector('.process-intro');
     steps.forEach((s) => { s.style.marginTop = ''; s.style.marginBottom = ''; });
     intro.style.marginBottom = '';
-    if (stackQuery.matches || !steps.length) return;
+    if (!steps.length) return;
 
     const row = parseFloat(getComputedStyle(section).getPropertyValue('--row'));
+    // On small screens, stack only if every step can be read in full once docked.
+    section.classList.remove('is-flat');
+    if (stackQuery.matches) {
+      const room = smallViewportHeight();
+      const fits = steps.every((s) => {
+        const pad = parseFloat(getComputedStyle(s.querySelector('.step-desc')).paddingBottom);
+        return parseFloat(getComputedStyle(s).top) + s.offsetHeight - pad <= room;
+      });
+      if (!fits) { section.classList.add('is-flat'); return; }
+    }
     const last = steps.length - 1;
     const lastH = steps[last].offsetHeight;
     let carry = 0;
