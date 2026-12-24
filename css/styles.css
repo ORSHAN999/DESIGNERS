@@ -293,13 +293,12 @@ a { color: inherit; text-decoration: none; }
 #process .step-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 #process .step-title .step-tag { margin-left: 0; vertical-align: 0; }
 
-/* Our Process: picture beside the steps (js/main.js picks the image) */
+/* Our Process: one picture beside the steps, fixed while they scroll */
 #process { display: grid; grid-template-columns: minmax(0, 820px) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 88px); align-items: start; }
 #process .process-intro { grid-column: 1; grid-row: 1; }
 #process .steps { grid-column: 1; grid-row: 2; }
 .process-visual { grid-column: 2; grid-row: 2; position: sticky; top: var(--stack-top); height: min(calc(100svh - var(--stack-top) - 40px), 640px); overflow: hidden; background: var(--ph); }
-.process-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s ease; }
-.process-visual img.is-active { opacity: 1; }
+.process-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Section titles ---------- */
 .section-title {
