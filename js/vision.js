@@ -15,6 +15,7 @@
   // Timeline time is measured in screen heights of scrolling. 0 = the section
   // is just about to appear at the bottom of the screen; 1 = it is pinned.
   const PINNED = 0.9;   // screen heights the finished part stays pinned
+  const SKETCH = 2.4;   // then: the products fall and become the sketch
 
   // from: side it enters from. x, y: where it floats first, as a share of the
   // screen measured from the centre. s: size there. r: rotation. at: start.
@@ -52,14 +53,18 @@
     return floatY(el, m);
   };
 
+  const sketch = window.createSketch ? window.createSketch(section, board, items) : null;
+  const extra = sketch ? SKETCH : 0;
+
   const build = () => {
     section.classList.add('is-live');
     // Pin only. The movement below starts earlier, while the section is still
     // rising into view, so there is no empty screen after the steps.
-    ScrollTrigger.create({ trigger: section, start: 'top top', end: () => '+=' + window.innerHeight * PINNED, pin: true, anticipatePin: 1, invalidateOnRefresh: true });
+    ScrollTrigger.create({ trigger: section, start: 'top top', end: () => '+=' + window.innerHeight * (PINNED + extra), pin: true, anticipatePin: 1, invalidateOnRefresh: true });
+    const state = { p: 0 };
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: section, start: 'top bottom', end: () => '+=' + window.innerHeight * (1 + PINNED), scrub: 0.8, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: section, start: 'top bottom', end: () => '+=' + window.innerHeight * (1 + PINNED + extra), scrub: 0.8, invalidateOnRefresh: true, onRefresh: () => { if (sketch) { sketch.measure(); sketch.render(state.p); } } },
     });
     items.forEach((el) => {
       const m = moves[el.dataset.item];
@@ -76,11 +81,17 @@
     tl.fromTo(board, { scale: () => (window.innerWidth < 641 ? 1.06 : 1.14) }, { scale: 1, duration: 0.3, ease: 'power1.inOut' }, 1.22);
     tl.fromTo(title, { yPercent: -120, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.28, ease: 'power2.out' }, 1.32);
     tl.to({}, { duration: 1 + PINNED - 1.6 }, 1.6);   // hold the finished board
+    if (sketch) {
+      tl.to(title, { autoAlpha: 0, y: -24, duration: 0.24, ease: 'power1.in' }, 1 + PINNED);
+      tl.to(state, { p: 1, duration: SKETCH, onUpdate: () => sketch.render(state.p) }, 1 + PINNED);
+      sketch.measure();
+      sketch.render(0);
+    }
     return () => section.classList.remove('is-live');
   };
 
   const ready = Promise.all(items.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve())));
-  ready.then(() => {
+  Promise.all([ready, sketch && sketch.ready]).then(() => {
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', build);
     ScrollTrigger.refresh();
   });

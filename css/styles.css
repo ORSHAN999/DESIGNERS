@@ -841,4 +841,12 @@ a { color: inherit; text-decoration: none; }
 .vision-board { position: relative; flex: none; width: var(--board-w); aspect-ratio: 1018 / 1106; }
 .vision-item { position: absolute; display: block; height: auto; max-width: none; }
 .vision.is-live .vision-item { will-change: transform; }
+/* The sketch. Without the animation it simply follows the board. */
+.vision:not(.is-live) { height: auto; }
+.vision-sheet { position: relative; flex: none; width: min(92vw, calc((100svh - var(--header-h) - 44px) * 0.8003)); aspect-ratio: 1122 / 1402; margin-top: 60px; box-shadow: 0 4px 18px rgba(58, 44, 32, 0.08); }
+.vision-sheet img, .vision-sheet canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.vision.is-live .vision-sheet { position: absolute; top: calc((100svh + var(--header-h)) / 2); left: 50%; margin: calc(min(92vw, (100svh - var(--header-h) - 44px) * 0.8003) * -0.6248) 0 0 calc(min(92vw, (100svh - var(--header-h) - 44px) * 0.8003) * -0.5); visibility: hidden; will-change: transform, opacity; }
+.vision-fall { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.vision:not(.is-live) .vision-fall, .vision:not(.is-live) canvas { display: none; }
+.vision-fall img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform, opacity; }
 @media (max-width: 640px) { .vision { justify-content: center; padding-top: var(--header-h); padding-bottom: 40px; } }
