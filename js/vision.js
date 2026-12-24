@@ -1,6 +1,6 @@
 // ---------- Vision Board ----------
-// The section is pinned while the visitor scrolls. Products enter from all
-// sides, oversized, then shrink into place; the finished board scales down
+// Products start entering from all sides, oversized, as the section rises into
+// view, then shrink into place while it is pinned; the finished board scales down
 // and the title slides in. Without GSAP, or with reduced motion, the finished
 // board is simply shown.
 (() => {
@@ -12,19 +12,24 @@
   const title = section.querySelector('.vision-title');
   const items = [...section.querySelectorAll('.vision-item')];
 
+  // Timeline time is measured in screen heights of scrolling. 0 = the section
+  // is just about to appear at the bottom of the screen; 1 = it is pinned.
+  const PINNED = 0.9;   // screen heights the finished part stays pinned
+
   // from: side it enters from. x, y: where it floats first, as a share of the
   // screen measured from the centre. s: size there. r: rotation. at: start.
+  // Products from the top wait until the steps above have scrolled away.
   const moves = {
-    oak:      { from: 'top',    x: -0.06, y: -0.16, s: 1.35, r: -5, at: 0 },
-    marble:   { from: 'right',  x: 0.33,  y: 0.2,   s: 1.45, r: 6,  at: 0.25 },
-    darkwood: { from: 'left',   x: -0.35, y: 0.06,  s: 1.45, r: -7, at: 0.5 },
-    bathtub:  { from: 'right',  x: 0.3,   y: -0.27, s: 1.4,  r: 7,  at: 0.95 },
-    molding:  { from: 'top',    x: -0.25, y: -0.3, s: 1.35, r: -4, at: 1.2 },
-    stool:    { from: 'bottom', x: -0.24, y: 0.36,  s: 1.55, r: 8,  at: 1.45 },
-    faucet:   { from: 'bottom', x: 0.07,  y: 0.24,  s: 1.6,  r: -8, at: 1.75 },
-    light:    { from: 'top',    x: 0.11,  y: -0.25, s: 1.6,  r: 6,  at: 2 },
-    handle1:  { from: 'left',   x: -0.43, y: -0.3,  s: 1.7,  r: -14, at: 2.2 },
-    handle2:  { from: 'left',   x: -0.39, y: -0.24, s: 1.7,  r: 12, at: 2.35 },
+    oak:      { from: 'bottom', x: -0.06, y: -0.1,  s: 1.35, r: -5, at: 0.02 },
+    bathtub:  { from: 'right',  x: 0.3,   y: -0.27, s: 1.4,  r: 7,  at: 0.03 },
+    darkwood: { from: 'left',   x: -0.33, y: 0,     s: 1.45, r: -7, at: 0.08 },
+    handle1:  { from: 'left',   x: -0.41, y: -0.32, s: 1.7,  r: -14, at: 0.04 },
+    handle2:  { from: 'left',   x: -0.37, y: -0.28, s: 1.7,  r: 12, at: 0.08 },
+    marble:   { from: 'right',  x: 0.32,  y: 0.2,   s: 1.45, r: 6,  at: 0.2 },
+    stool:    { from: 'bottom', x: -0.22, y: 0.32,  s: 1.55, r: 8,  at: 0.36 },
+    faucet:   { from: 'bottom', x: 0.07,  y: 0.2,   s: 1.6,  r: -8, at: 0.42 },
+    molding:  { from: 'top',    x: -0.2,  y: -0.3,  s: 1.35, r: -4, at: 0.6 },
+    light:    { from: 'top',    x: 0.13,  y: -0.25, s: 1.6,  r: 6,  at: 0.68 },
   };
 
   // Final centre of an item relative to the centre of the screen.
@@ -42,29 +47,35 @@
   };
   const startY = (el, m) => {
     const out = section.clientHeight / 2 + el.offsetHeight * m.s * 0.62;
-    if (m.from === 'top') return -out - home(el).y;
+    if (m.from === 'top') return -out - section.clientHeight * 0.35 - home(el).y;
     if (m.from === 'bottom') return out - home(el).y;
     return floatY(el, m);
   };
 
   const build = () => {
     section.classList.add('is-live');
+    // Pin only. The movement below starts earlier, while the section is still
+    // rising into view, so there is no empty screen after the steps.
+    ScrollTrigger.create({ trigger: section, start: 'top top', end: () => '+=' + window.innerHeight * PINNED, pin: true, anticipatePin: 1, invalidateOnRefresh: true });
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + window.innerHeight * 2.6, pin: true, scrub: 1.2, invalidateOnRefresh: true, anticipatePin: 1 },
+      scrollTrigger: { trigger: section, start: 'top bottom', end: () => '+=' + window.innerHeight * (1 + PINNED), scrub: 0.8, invalidateOnRefresh: true },
     });
     items.forEach((el) => {
       const m = moves[el.dataset.item];
-      const at = m.at * 0.55;
+      const enter = 0.38;
+      const settled = 1.12 + m.at * 0.3;
+      gsap.set(el, { autoAlpha: 0 });
+      tl.set(el, { autoAlpha: 1 }, m.at + 0.001);
       tl.fromTo(el,
         { x: () => startX(el, m), y: () => startY(el, m), scale: m.s * 1.12, rotation: m.r * 1.8 },
-        { x: () => floatX(el, m), y: () => floatY(el, m), scale: m.s, rotation: m.r, duration: 1.6, immediateRender: true }, at);
+        { x: () => floatX(el, m), y: () => floatY(el, m), scale: m.s, rotation: m.r, duration: enter, immediateRender: true }, m.at);
       // No pause: each product heads for its place as soon as it has entered.
-      tl.to(el, { x: 0, y: 0, scale: 1, rotation: 0, duration: 2.4, ease: 'power1.out' }, at + 1.6);
+      tl.to(el, { x: 0, y: 0, scale: 1, rotation: 0, duration: settled - m.at - enter, ease: 'power1.out' }, m.at + enter);
     });
-    tl.fromTo(board, { scale: () => (window.innerWidth < 641 ? 1.06 : 1.14) }, { scale: 1, duration: 1.1, ease: 'power1.inOut' }, 5);
-    tl.fromTo(title, { yPercent: -120, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 5.6);
-    tl.to({}, { duration: 1.3 });   // hold the finished board
+    tl.fromTo(board, { scale: () => (window.innerWidth < 641 ? 1.06 : 1.14) }, { scale: 1, duration: 0.3, ease: 'power1.inOut' }, 1.22);
+    tl.fromTo(title, { yPercent: -120, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.28, ease: 'power2.out' }, 1.32);
+    tl.to({}, { duration: 1 + PINNED - 1.6 }, 1.6);   // hold the finished board
     return () => section.classList.remove('is-live');
   };
 
