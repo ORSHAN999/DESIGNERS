@@ -656,9 +656,9 @@ a { color: inherit; text-decoration: none; }
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(820px, 100%);
+  width: min(600px, 100%);
   overflow-y: auto;
-  padding: 34px clamp(24px, 5vw, 72px) 96px;
+  padding: 34px clamp(24px, 5vw, 56px) 96px;
   background: #fff;
   animation: consult-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -684,6 +684,7 @@ a { color: inherit; text-decoration: none; }
 .enquiry-title { font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.02em; }
 .enquiry { margin-top: 14px; }
 .enquiry-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 clamp(32px, 4vw, 60px); }
+.consult .enquiry-fields { column-gap: 32px; }
 .enquiry-wide { grid-column: 1 / -1; }
 .enquiry input, .enquiry textarea {
   display: block;
