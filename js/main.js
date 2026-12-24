@@ -241,12 +241,6 @@ if (consult) {
 // Checks the required fields and explains that nothing was sent.
 document.querySelectorAll('.enquiry').forEach((form) => {
   const status = form.querySelector('.enquiry-status');
-  const country = form.querySelector('select');
-  if (country) {
-    const markCountry = () => { country.toggleAttribute('data-empty', !country.value); };
-    markCountry();
-    country.addEventListener('change', markCountry);
-  }
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const missing = [...form.querySelectorAll('[required]')].find((field) => !field.checkValidity());
