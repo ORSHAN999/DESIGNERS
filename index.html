@@ -113,6 +113,24 @@
       </aside>
     </section>
 
+    <!-- Vision Board: the products come together as the visitor scrolls
+         (js/vision.js). Each image is its own layer; order = stacking order. -->
+    <section class="vision" id="vision" aria-labelledby="vision-title">
+      <h2 class="section-title vision-title" id="vision-title">Vision Board</h2>
+      <div class="vision-board">
+        <img class="vision-item" data-item="oak" src="images/vision-oak.webp" alt="Light oak panel" width="856" height="1736" style="left:25.858%;top:1.829%;width:48.285%">
+        <img class="vision-item" data-item="marble" src="images/vision-marble.webp" alt="Marble slab with burgundy veining" width="1260" height="1812" style="left:58.539%;top:41.313%;width:43.237%">
+        <img class="vision-item" data-item="darkwood" src="images/vision-darkwood.webp" alt="Dark oak floor sample" width="1532" height="1532" style="left:-3.725%;top:15.739%;width:49.199%">
+        <img class="vision-item" data-item="molding" src="images/vision-molding.webp" alt="Carved plaster cornice" width="1667" height="600" style="left:7.254%;top:-3.269%;width:65.06%">
+        <img class="vision-item" data-item="bathtub" src="images/vision-bathtub.webp" alt="White bathtub" width="1352" height="798" style="left:49.738%;top:15.31%;width:54.061%">
+        <img class="vision-item" data-item="faucet" src="images/vision-faucet.webp" alt="Polished nickel bridge faucet" width="1196" height="1418" style="left:41.05%;top:23.77%;width:33.027%">
+        <img class="vision-item" data-item="stool" src="images/vision-stool.webp" alt="Upholstered stool with dark wood legs" width="1266" height="1312" style="left:4.48%;top:65.516%;width:36.62%">
+        <img class="vision-item" data-item="light" src="images/vision-light.webp" alt="Alabaster ceiling light" width="1502" height="1298" style="left:69.634%;top:-2.724%;width:27.333%">
+        <img class="vision-item" data-item="handle1" src="images/vision-handle1.webp" alt="Brass cabinet pull" width="426" height="1104" style="left:-0.15%;top:-1.766%;width:9.436%">
+        <img class="vision-item" data-item="handle2" src="images/vision-handle2.webp" alt="Brass cabinet pull" width="426" height="1104" style="left:3.975%;top:-1.766%;width:9.436%">
+      </div>
+    </section>
+
     <!-- Portfolio: a plain grid of upright images, three to a row, with no
          captions. The home page shows three; the More button and the menu
          link open the full portfolio (the .gallery block near the end of
@@ -293,5 +311,8 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vision.js"></script>
 </body>
 </html>
