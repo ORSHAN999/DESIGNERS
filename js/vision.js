@@ -51,17 +51,19 @@
     section.classList.add('is-live');
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + window.innerHeight * 3.4, pin: true, scrub: 1.2, invalidateOnRefresh: true, anticipatePin: 1 },
+      scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + window.innerHeight * 2.6, pin: true, scrub: 1.2, invalidateOnRefresh: true, anticipatePin: 1 },
     });
     items.forEach((el) => {
       const m = moves[el.dataset.item];
+      const at = m.at * 0.55;
       tl.fromTo(el,
         { x: () => startX(el, m), y: () => startY(el, m), scale: m.s * 1.12, rotation: m.r * 1.8 },
-        { x: () => floatX(el, m), y: () => floatY(el, m), scale: m.s, rotation: m.r, duration: 2.2, ease: 'power2.out', immediateRender: true }, m.at);
-      tl.to(el, { x: 0, y: 0, scale: 1, rotation: 0, duration: 3.1, ease: 'power2.inOut' }, 3.1 + m.at * 0.7);
+        { x: () => floatX(el, m), y: () => floatY(el, m), scale: m.s, rotation: m.r, duration: 1.6, immediateRender: true }, at);
+      // No pause: each product heads for its place as soon as it has entered.
+      tl.to(el, { x: 0, y: 0, scale: 1, rotation: 0, duration: 2.4, ease: 'power1.out' }, at + 1.6);
     });
-    tl.fromTo(board, { scale: () => (window.innerWidth < 641 ? 1.06 : 1.14) }, { scale: 1, duration: 1.3, ease: 'power1.inOut' }, 7.7);
-    tl.fromTo(title, { yPercent: -120, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 8.5);
+    tl.fromTo(board, { scale: () => (window.innerWidth < 641 ? 1.06 : 1.14) }, { scale: 1, duration: 1.1, ease: 'power1.inOut' }, 5);
+    tl.fromTo(title, { yPercent: -120, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 5.6);
     tl.to({}, { duration: 1.3 });   // hold the finished board
     return () => section.classList.remove('is-live');
   };
