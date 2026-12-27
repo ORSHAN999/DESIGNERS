@@ -1,0 +1,7 @@
+{
+  // Cloudflare reads this file to put the site online after every push.
+  // "name" must match the project's name in the Cloudflare dashboard.
+  "name": "duebelle",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}
